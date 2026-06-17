@@ -1,0 +1,34 @@
+# Conservative command guardrails for ordinary scoped code changes.
+# Install only after confirming your Codex rules runtime supports project rules.
+# These rules are a last line of defense; the Skill and AGENTS instructions
+# remain the primary workflow contract.
+
+prefix_rule(pattern=["scp"], decision="forbidden")
+prefix_rule(pattern=["rsync"], decision="forbidden")
+prefix_rule(pattern=["ftp"], decision="forbidden")
+prefix_rule(pattern=["sftp"], decision="forbidden")
+
+prefix_rule(pattern=["npm", "run", "deploy"], decision="forbidden")
+prefix_rule(pattern=["pnpm", "deploy"], decision="forbidden")
+prefix_rule(pattern=["yarn", "deploy"], decision="forbidden")
+prefix_rule(pattern=["bun", "run", "deploy"], decision="forbidden")
+prefix_rule(pattern=["vercel", "deploy", "--prod"], decision="forbidden")
+prefix_rule(pattern=["netlify", "deploy", "--prod"], decision="forbidden")
+prefix_rule(pattern=["firebase", "deploy"], decision="forbidden")
+prefix_rule(pattern=["wrangler", "deploy"], decision="forbidden")
+
+prefix_rule(pattern=["aws", "s3", "sync"], decision="forbidden")
+prefix_rule(pattern=["aws", "s3", "cp"], decision="prompt")
+
+prefix_rule(pattern=["git", "push", "origin", "main"], decision="forbidden")
+prefix_rule(pattern=["git", "push", "origin", "master"], decision="forbidden")
+prefix_rule(pattern=["git", "push", "origin", "production"], decision="forbidden")
+prefix_rule(pattern=["git", "push", "origin", "prod"], decision="forbidden")
+prefix_rule(pattern=["git", "push", "--force"], decision="forbidden")
+prefix_rule(pattern=["git", "push", "-f"], decision="forbidden")
+
+prefix_rule(pattern=["git", "reset", "--hard"], decision="forbidden")
+prefix_rule(pattern=["git", "clean"], decision="prompt")
+prefix_rule(pattern=["git", "checkout", "."], decision="forbidden")
+prefix_rule(pattern=["git", "restore", "."], decision="forbidden")
+

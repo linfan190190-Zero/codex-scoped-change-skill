@@ -1,0 +1,5 @@
+interface:
+  display_name: "Scoped Change"
+  short_description: "Branch-safe minimal code changes"
+  default_prompt: "Use $scoped-change to make a small website or code change on a task branch without deploying production."
+
